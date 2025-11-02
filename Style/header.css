@@ -1,0 +1,292 @@
+/* Header Container */
+header {
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    position: sticky;
+}
+
+/* Top Bar - Quick Links Section */
+.bg-custom-nav-gradient {
+    background: linear-gradient(90deg, #30283c, #30283c00);
+}
+
+.text-light-black {
+    color: #b8b3c1;
+}
+
+.relative {
+    position: relative;
+}
+
+.w-full {
+    width: 100%;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.text-sm {
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.section {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 12px 72px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0;
+}
+
+.flex {
+    display: flex;
+}
+
+/* Search Button */
+button[aria-label="Search"] {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px 8px;
+    display: flex;
+    align-items: center;
+    margin-right: 0;
+}
+
+button[aria-label="Search"] svg {
+    color: #b8b3c1;
+    transition: color 0.2s;
+}
+
+button[aria-label="Search"]:hover svg {
+    color: #eaeaea;
+}
+
+/* Quick Links */
+.section a {
+    color: #b8b3c1;
+    text-decoration: none;
+    margin-left: 24px;
+    font-size: 16px;
+    font-weight: 400;
+    transition: color 0.2s;
+}
+
+.section a:hover {
+    color: #ffffff;
+}
+
+/* Main Navigation Bar */
+nav {
+    padding: 16px 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 100%;
+    box-sizing: border-box;
+    position: sticky;
+}
+
+/* Logo Section */
+nav > div:first-child {
+    display: flex;
+}
+
+nav > div:first-child h2 {
+    display: none;
+}
+
+/* Logo images - default style */
+nav > div:first-child img {
+    height: 32px;
+    width: auto;
+}
+
+/* Individual logo styling */
+nav > div:first-child img.logo-0 {
+    height: 30px;
+    width: 30px;
+}
+
+nav > div:first-child img.logo-1 {
+    height: 20px;
+    width: 120;
+}
+
+/* Main Navigation Items */
+nav > div:nth-child(2) {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    margin: 0 40px;
+}
+
+nav > div:nth-child(2) h2 {
+    display: none;
+}
+
+nav > div:nth-child(2) ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 32px;
+    align-items: center;
+}
+
+nav > div:nth-child(2) ul > li {
+    position: relative;
+}
+
+nav > div:nth-child(2) ul > li > a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 400;
+    transition: color 0.2s;
+    white-space: nowrap;
+}
+
+nav > div:nth-child(2) ul > li > a:hover {
+    color: #a993ff;
+}
+
+/* Dropdown Items */
+nav > div:nth-child(2) ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #2b2537;
+    padding: 12px 0;
+    margin-top: 8px;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    min-width: 200px;
+}
+
+nav > div:nth-child(2) ul > li:hover > ul {
+    display: block;
+}
+
+nav > div:nth-child(2) ul > li > ul > li {
+    padding: 0;
+}
+
+nav > div:nth-child(2) ul > li > ul > li > a {
+    color: #b8b3c1;
+    padding: 10px 20px;
+    display: block;
+    font-size: 16px;
+}
+
+nav > div:nth-child(2) ul > li > ul > li > a:hover {
+    background-color: rgba(169, 147, 255, 0.1);
+    color: #ffffff;
+}
+
+/* CTA Buttons Section */
+nav > div:nth-child(3) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+nav > div:nth-child(3) h2 {
+    display: none;
+}
+
+nav > div:nth-child(3) ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 12px;
+    align-items: center;
+}
+
+nav > div:nth-child(3) ul li a {
+    text-decoration: none;
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-size: 18px;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* First CTA Button - "Talk to Us" (Purple) */
+nav > div:nth-child(3) ul li:first-child a {
+    background-color: #a993ff;
+    color: #1a1624;
+    border: 2px solid #a993ff;
+}
+
+nav > div:nth-child(3) ul li:first-child a:hover {
+    background-color: #9880f0;
+    border-color: #9880f0;
+}
+
+/* Second CTA Button - "Start Free" (White/Outlined) */
+nav > div:nth-child(3) ul li:last-child a {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+}
+
+nav > div:nth-child(3) ul li:last-child a:hover {
+    background-color: #ffffff;
+    color: #2b2537;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    .section,
+    nav {
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+    
+    nav > div:nth-child(2) ul {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .section,
+    nav {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    
+    nav > div:nth-child(2) ul {
+        gap: 16px;
+    }
+    
+    nav > div:nth-child(2) ul > li > a {
+        font-size: 16px;
+    }
+    
+    nav > div:nth-child(3) ul li a {
+        padding: 8px 16px;
+        font-size: 16px;
+    }
+}
+.h-4 {
+    height: 16px;
+}
+.w-4 {
+    width: 16px;
+}
+.text-whitetrans-stone {
+    color: #eaeaea;
+}

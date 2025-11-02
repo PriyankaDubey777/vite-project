@@ -1,0 +1,206 @@
+/* Footer Container */
+footer {
+    background-color: #1a1824;
+    color: #b8b3c1;
+    width: 100%;
+    padding: 80px 0 0 0;
+}
+
+/* Main Footer Content */
+footer > div:first-child {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 72px 60px 72px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 60px 40px;
+}
+
+/* Footer Section */
+footer > div:first-child > div {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Section Title */
+footer > div:first-child > div h4 {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 24px 0;
+    letter-spacing: 0.3px;
+}
+
+/* Links List */
+footer > div:first-child > div ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+footer > div:first-child > div ul li {
+    margin: 0;
+}
+
+footer > div:first-child > div ul li a {
+    color: #9a95a3;
+    text-decoration: none;
+    font-size: 16px;
+    line-height: 24px;
+    transition: color 0.2s;
+    display: inline-block;
+}
+
+footer > div:first-child > div ul li a:hover {
+    color: #ffffff;
+}
+
+/* Bottom Section - Legal Info */
+footer > div:last-child {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Full DXP Button */
+footer > div:last-child > a.dxp-button {
+    background-color: #2b2537;
+    color: #b8b3c1;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    order: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+footer > div:last-child > a.dxp-button:hover {
+    background-color: #352f42;
+    color: #ffffff;
+}
+
+footer > div:last-child > a.dxp-button .arrow {
+    display: inline-block;
+    font-size: 16px;
+}
+
+/* Copyright Text */
+footer > div:last-child > p {
+    color: #9a95a3;
+    font-size: 16px;
+    margin: 0;
+    order: 3;
+}
+
+/* Legal Links */
+footer > div:last-child > ul {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 32px;
+    align-items: center;
+    order: 2;
+    flex: 1;
+    justify-content: center;
+}
+
+footer > div:last-child > ul li {
+    margin: 0;
+}
+
+footer > div:last-child > ul li a,
+footer > div:last-child > ul li span {
+    color: #9a95a3;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.2s;
+    cursor: pointer;
+}
+
+footer > div:last-child > ul li a:hover {
+    color: #ffffff;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    footer > div:first-child {
+        padding: 0 40px 60px 40px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 50px 30px;
+    }
+    
+    footer > div:last-child {
+        padding: 24px 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    footer {
+        padding: 60px 0 0 0;
+    }
+    
+    footer > div:first-child {
+        padding: 0 20px 40px 20px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px 20px;
+    }
+    
+    footer > div:last-child {
+        padding: 20px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
+    
+    footer > div:last-child > a.dxp-button {
+        order: 1;
+    }
+    
+    footer > div:last-child > ul {
+        order: 2;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 16px;
+    }
+    
+    footer > div:last-child > p {
+        order: 3;
+    }
+}
+
+@media (max-width: 480px) {
+    footer > div:first-child {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    footer > div:first-child > div h4 {
+        margin-bottom: 16px;
+    }
+    
+    footer > div:first-child > div ul {
+        gap: 12px;
+    }
+    
+    footer > div:last-child > ul {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+}
+
