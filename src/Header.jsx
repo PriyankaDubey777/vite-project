@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import Search from './components/Search.jsx';
 import '../Style/header.css';
 
 function Header() {
@@ -60,9 +61,8 @@ function Header() {
                 {/* Render Quick Links */}
                 <div class="bg-custom-nav-gradient text-light-black relative w-full items-center justify-center text-sm text-light-black md:flex">
                     <div class="section flex w-full items-center py-3 tab:py-4">
-                        <button role="button" aria-label="Search"><svg width="18" height="18" viewBox="0 0 18 19" fill="none" class="h-4 w-4 text-whitetrans-stone hover:text-light-black h-4 w-4"><path fill="currentColor" d="m14.7 16.25-4.725-4.725a4.571 4.571 0 0 1-2.85.975c-1.362 0-2.516-.472-3.46-1.416-.943-.943-1.415-2.096-1.415-3.459 0-1.362.472-2.516 1.416-3.46.943-.943 2.097-1.415 3.459-1.415 1.363 0 2.516.472 3.46 1.416C11.527 5.109 12 6.262 12 7.625a4.571 4.571 0 0 1-.975 2.85L15.75 15.2l-1.05 1.05ZM7.125 11c.938 0 1.734-.328 2.39-.984.657-.657.985-1.454.985-2.391 0-.938-.328-1.734-.984-2.39-.657-.657-1.454-.985-2.391-.985-.938 0-1.734.328-2.39.984-.657.657-.985 1.454-.985 2.391 0 .938.328 1.734.984 2.39.657.657 1.454.985 2.391.985Z"></path></svg></button>
                         {headerData.quick_links && headerData.quick_links.map((link, index) => (
-                        <a href={link.link.href} target={link.external ? "_blank" : "_self"} class="hover:text-light-black">
+                        <a key={index} href={link.link.href} target={link.external ? "_blank" : "_self"} rel={link.external ? "noopener noreferrer" : undefined} class="hover:text-light-black">
                             {link.link.title}
                         </a>
                     ))}
@@ -81,6 +81,11 @@ function Header() {
                                 />
                             ))}
                         </Link>
+                    </div>
+
+                    {/* Search Bar */}
+                    <div className="header-search">
+                        <Search />
                     </div>
 
                     {/* Render Main Navigation */}
