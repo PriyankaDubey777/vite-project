@@ -17,6 +17,7 @@
     "contentstack": "^3.26.2",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
+    "react-router-dom": "^6.26.0",
     "@vitejs/plugin-react": "^5.0.4",
     "vite": "^7.1.7"
   },

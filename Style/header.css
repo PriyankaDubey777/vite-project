@@ -146,16 +146,19 @@ nav > div:nth-child(2) ul > li {
     position: relative;
 }
 
-nav > div:nth-child(2) ul > li > a {
+nav > div:nth-child(2) ul > li > a,
+nav > div:nth-child(2) ul > li > a:visited {
     color: #ffffff;
     text-decoration: none;
     font-size: 18px;
     font-weight: 400;
     transition: color 0.2s;
     white-space: nowrap;
+    cursor: pointer;
 }
 
-nav > div:nth-child(2) ul > li > a:hover {
+nav > div:nth-child(2) ul > li > a:hover,
+nav > div:nth-child(2) ul > li > a:focus {
     color: #a993ff;
 }
 
@@ -213,7 +216,8 @@ nav > div:nth-child(3) ul {
     align-items: center;
 }
 
-nav > div:nth-child(3) ul li a {
+nav > div:nth-child(3) ul li a,
+nav > div:nth-child(3) ul li a:visited {
     text-decoration: none;
     padding: 10px 24px;
     border-radius: 4px;
@@ -222,6 +226,7 @@ nav > div:nth-child(3) ul li a {
     transition: all 0.2s;
     display: inline-block;
     white-space: nowrap;
+    cursor: pointer;
 }
 
 /* First CTA Button - "Talk to Us" (Purple) */

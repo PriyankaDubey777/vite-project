@@ -1,5 +1,5 @@
-
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import '../Style/header.css';
 
 function Header() {
@@ -71,14 +71,16 @@ function Header() {
                 <nav className="flex items-center justify-between">
                     {/* Render Logos */}
                     <div>
-                        {headerData.logo && headerData.logo.map((logo, index) => (
-                            <img 
-                                key={index} 
-                                src={logo.url} 
-                                alt={logo.filename}
-                                className={`logo-${index}`}
-                            />
-                        ))}
+                        <Link to="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
+                            {headerData.logo && headerData.logo.map((logo, index) => (
+                                <img 
+                                    key={index} 
+                                    src={logo.url} 
+                                    alt={logo.filename}
+                                    className={`logo-${index}`}
+                                />
+                            ))}
+                        </Link>
                     </div>
 
                     {/* Render Main Navigation */}
@@ -87,14 +89,20 @@ function Header() {
                         <ul>
                         {headerData.main_navigation && headerData.main_navigation.map((navItem, index) => (
                             <li key={index}>
-                            <a href={navItem.nav_path}>{navItem.nav_text}</a>
+                            <Link to={navItem.nav_path}>{navItem.nav_text}</Link>
                             {navItem.dropdown_items && navItem.dropdown_items.length > 0 && (
                                 <ul>
                                 {navItem.dropdown_items.map((dropdown, idx) => (
                                     <li key={idx}>
-                                    <a href={dropdown.dropdown_link.href}>
-                                        {dropdown.dropdown_link.title}
-                                    </a>
+                                    {dropdown.dropdown_link.href.startsWith('/') ? (
+                                        <Link to={dropdown.dropdown_link.href}>
+                                            {dropdown.dropdown_link.title}
+                                        </Link>
+                                    ) : (
+                                        <a href={dropdown.dropdown_link.href} target="_blank" rel="noopener noreferrer">
+                                            {dropdown.dropdown_link.title}
+                                        </a>
+                                    )}
                                     </li>
                                 ))}
                                 </ul>
@@ -109,7 +117,13 @@ function Header() {
                         <ul>
                         {headerData.cta_buttons && headerData.cta_buttons.map((cta, index) => (
                             <li key={index}>
-                            <a href={cta.cta.href}>{cta.cta.title}</a>
+                            {cta.cta.href.startsWith('/') ? (
+                                <Link to={cta.cta.href}>{cta.cta.title}</Link>
+                            ) : (
+                                <a href={cta.cta.href} target="_blank" rel="noopener noreferrer">
+                                    {cta.cta.title}
+                                </a>
+                            )}
                             </li>
                         ))}
                         </ul>

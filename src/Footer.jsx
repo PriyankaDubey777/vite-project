@@ -1,5 +1,5 @@
-
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import '../Style/footer.css';
 
 function Footer() {
@@ -58,9 +58,15 @@ function Footer() {
             <ul>
               {section.links.map((link) => (
                 <li key={link._metadata.uid}>
-                  <a href={link.url} target="_blank" rel="noopener noreferrer">
-                    {link.text}
-                  </a>
+                  {link.url && link.url.startsWith('/') ? (
+                    <Link to={link.url}>
+                      {link.text}
+                    </Link>
+                  ) : (
+                    <a href={link.url} target="_blank" rel="noopener noreferrer">
+                      {link.text}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
@@ -69,7 +75,7 @@ function Footer() {
       </div>
 
       <div>
-        <a href="https://www.contentstack.com/platform" className="dxp-button">
+        <a href="https://www.contentstack.com/platform" className="dxp-button" target="_blank" rel="noopener noreferrer">
           <span className="arrow">↗</span> Full DXP by Contentstack
         </a>
         <ul>
@@ -77,7 +83,11 @@ function Footer() {
             <li key={link._metadata.uid}>
               {/* Handle empty URL (e.g., Cookies Settings) gracefully */}
               {link.url ? (
-                <a href={link.url}>{link.text}</a>
+                link.url.startsWith('/') ? (
+                  <Link to={link.url}>{link.text}</Link>
+                ) : (
+                  <a href={link.url} target="_blank" rel="noopener noreferrer">{link.text}</a>
+                )
               ) : (
                 <span>{link.text}</span>
               )}
