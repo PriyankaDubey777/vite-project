@@ -1,0 +1,14 @@
+{
+    "mcpServers": {
+        "contentstack": { 
+            "command": "npx",
+            "args": ["-y", "@contentstack/mcp"],
+            "env": { 
+                "CONTENTSTACK_API_KEY": "bltb1f6ba706d7733a0",
+                "CONTENTSTACK_DELIVERY_TOKEN": "cs6758cc870ac41a385622d838",
+                "CONTENTSTACK_BRANCH": "mcp",
+                "GROUPS": "cma,cda"
+            }
+        }
+    }
+}
