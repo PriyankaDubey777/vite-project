@@ -1,10 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import '../Style/search.css';
+import '../../Style/search.css';
 
-function Search() {
+function Search({ isOpen, onClose }) {
   const [query, setQuery] = useState('');
-  const [isOpen, setIsOpen] = useState(false);
   const [results, setResults] = useState([]);
   const searchRef = useRef(null);
   const inputRef = useRef(null);
@@ -32,6 +31,13 @@ function Search() {
     { title: 'Webinars', path: '/resources', type: 'resource', description: 'Live and on-demand educational content' },
   ];
 
+  // Auto-focus input when overlay opens
+  useEffect(() => {
+    if (isOpen && inputRef.current) {
+      inputRef.current.focus();
+    }
+  }, [isOpen]);
+
   // Handle search
   useEffect(() => {
     if (query.trim().length > 0) {
@@ -40,42 +46,45 @@ function Search() {
         item.description.toLowerCase().includes(query.toLowerCase())
       );
       setResults(filtered.slice(0, 6)); // Show max 6 results
-      setIsOpen(true);
     } else {
       setResults([]);
-      setIsOpen(false);
     }
   }, [query]);
 
-  // Close dropdown when clicking outside
+  // Close overlay when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (searchRef.current && !searchRef.current.contains(event.target)) {
-        setIsOpen(false);
+        onClose();
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
+    if (isOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+  }, [isOpen, onClose]);
 
   // Handle escape key
   useEffect(() => {
     const handleEscape = (event) => {
-      if (event.key === 'Escape') {
-        setIsOpen(false);
+      if (event.key === 'Escape' && isOpen) {
+        onClose();
         setQuery('');
-        inputRef.current?.blur();
       }
     };
 
-    document.addEventListener('keydown', handleEscape);
+    if (isOpen) {
+      document.addEventListener('keydown', handleEscape);
+    }
+    
     return () => document.removeEventListener('keydown', handleEscape);
-  }, []);
+  }, [isOpen, onClose]);
 
   const handleResultClick = (path) => {
     setQuery('');
-    setIsOpen(false);
+    onClose();
     navigate(path);
   };
 
@@ -108,9 +117,12 @@ function Search() {
     return badges[type] || 'Result';
   };
 
+  if (!isOpen) return null;
+
   return (
-    <div className="search-container" ref={searchRef}>
-      <form onSubmit={handleSubmit} className="search-form">
+    <div className="search-overlay">
+      <div className="search-container" ref={searchRef}>
+        <form onSubmit={handleSubmit} className="search-form">
         <div className="search-input-wrapper">
           <svg 
             className="search-icon" 
@@ -131,17 +143,15 @@ function Search() {
             placeholder="Search..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            onFocus={() => query.trim().length > 0 && setIsOpen(true)}
           />
           {query && (
             <button
               type="button"
               className="search-clear"
-              onClick={() => {
-                setQuery('');
-                setIsOpen(false);
-                inputRef.current?.focus();
-              }}
+            onClick={() => {
+              setQuery('');
+              inputRef.current?.focus();
+            }}
               aria-label="Clear search"
             >
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -155,7 +165,7 @@ function Search() {
         </div>
       </form>
 
-      {isOpen && results.length > 0 && (
+      {results.length > 0 && (
         <div className="search-dropdown">
           <div className="search-results-header">
             <span className="search-results-count">
@@ -210,7 +220,7 @@ function Search() {
         </div>
       )}
 
-      {isOpen && query.trim().length > 0 && results.length === 0 && (
+      {query.trim().length > 0 && results.length === 0 && (
         <div className="search-dropdown">
           <div className="search-no-results">
             <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
@@ -234,6 +244,7 @@ function Search() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }
