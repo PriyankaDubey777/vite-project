@@ -75,8 +75,8 @@ function Footer() {
       </div>
 
       <div>
-        <a href="https://www.contentstack.com/platform" className="dxp-button" target="_blank" rel="noopener noreferrer">
-          <span className="arrow">↗</span> Full DXP by Contentstack
+        <a href="/platform" className="dxp-button" target="_blank" rel="noopener noreferrer">
+          <span className="arrow">↗</span>Full DXP by Contentstack
         </a>
         <ul>
           {footerData.legal_info?.legal_links?.map((link) => (

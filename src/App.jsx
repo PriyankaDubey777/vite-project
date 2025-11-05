@@ -9,6 +9,7 @@ import Products from './pages/Products.jsx';
 import Resources from './pages/Resources.jsx';
 import Company from './pages/Company.jsx';
 import Contact from './pages/Contact.jsx';
+import Login from './pages/Login.jsx';
 import NotFound from './pages/NotFound.jsx';
 import './index.css';
 
@@ -25,6 +26,7 @@ function App() {
           <Route path="/resources" element={<Resources />} />
           <Route path="/company" element={<Company />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/login" element={<Login />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />

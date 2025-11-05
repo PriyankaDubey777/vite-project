@@ -18,6 +18,7 @@ function Search({ isOpen, onClose }) {
     { title: 'Resources', path: '/resources', type: 'page', description: 'Documentation, blog, case studies, and webinars' },
     { title: 'Company', path: '/company', type: 'page', description: 'Our mission, values, and culture' },
     { title: 'Contact', path: '/contact', type: 'page', description: 'Get in touch with our team' },
+    { title: 'Login', path: '/login', type: 'page', description: 'Sign in to your account' },
     
     // Products
     { title: 'CMS', path: '/products', type: 'product', description: 'Powerful headless CMS for modern digital experiences' },
