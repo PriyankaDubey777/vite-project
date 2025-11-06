@@ -13,6 +13,9 @@ function HeroSlider({ slides = [] }) {
     return null;
   }
 
+  // Debug: Log slides data
+  console.log('HeroSlider received slides:', slides);
+
   const SLIDE_DURATION = 5000; // 5 seconds per slide
   const PROGRESS_INTERVAL = 50; // Update progress every 50ms
 

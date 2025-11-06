@@ -155,17 +155,19 @@ function Home() {
   // Prepare slides from first 4 sections (regardless of type)
   const heroSlides = homeData.page_components
     ?.slice(0, 4)
-    .map(component => {
+    .map((component, index) => {
       // Extract data based on component type
       if (component.hero_banner) {
         const banner = component.hero_banner;
-        return {
+        const slideData = {
           title: banner.banner_title || '',
           description: banner.banner_description || '',
           buttonText: banner.call_to_action?.title || '',
           buttonLink: banner.call_to_action?.href || '#',
-          backgroundImage: banner.banner_image?.url || ''
+          backgroundImage: banner.banner_image?.url || banner.bg_color || ''
         };
+        console.log(`Slide ${index + 1} data:`, slideData);
+        return slideData;
       } else if (component.section_with_buckets) {
         const section = component.section_with_buckets;
         return {
@@ -185,6 +187,8 @@ function Home() {
         backgroundImage: ''
       };
     }) || [];
+  
+  console.log('All hero slides:', heroSlides);
 
   return (
     <div style={{ fontFamily: 'Arial, sans-serif' }}>
