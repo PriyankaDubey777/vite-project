@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 function Login() {
@@ -8,7 +8,39 @@ function Login() {
   });
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [pageData, setPageData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState(null);
   const navigate = useNavigate();
+
+  const apiUrl = 'https://cdn.contentstack.io/v3/content_types/page/entries';
+  
+  const queryParams = {
+    environment: import.meta.env.VITE_CONTENTSTACK_ENVIRONMENT,
+    'query': JSON.stringify({ "url": "/login" })
+  };
+
+  useEffect(() => {
+    fetch(`${apiUrl}?${new URLSearchParams(queryParams).toString()}`, {
+      method: 'GET',
+      headers: {
+        'api_key': import.meta.env.VITE_CONTENTSTACK_API_KEY,
+        'access_token': import.meta.env.VITE_CONTENTSTACK_DELIVERY_TOKEN,
+      }
+    })
+      .then(response => response.json())
+      .then(data => {
+        console.log('Login Page Data:', data);
+        setPageData(data);
+      })
+      .catch(error => {
+        console.error('Error fetching login page:', error);
+        setFetchError(error);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
 
   const handleChange = (e) => {
     setFormData({
@@ -39,6 +71,13 @@ function Login() {
     }, 1000);
   };
 
+  // Get page content from Contentstack or use defaults
+  const pageContent = pageData?.entries?.[0];
+  const title = pageContent?.page_components?.[0]?.hero_banner?.banner_title || 'Welcome Back';
+  const subtitle = pageContent?.page_components?.[0]?.hero_banner?.banner_description || 'Sign in to your account';
+
+  if (loading) return <div style={{ padding: '100px 20px', textAlign: 'center', color: 'white' }}>Loading...</div>;
+
   return (
     <div style={{ 
       display: 'flex',
@@ -63,7 +102,7 @@ function Login() {
           textAlign: 'center',
           color: '#ffffff'
         }}>
-          Welcome Back
+          {title}
         </h1>
         <p style={{ 
           textAlign: 'center', 
@@ -71,7 +110,7 @@ function Login() {
           marginBottom: '40px',
           fontSize: '16px'
         }}>
-          Sign in to your account
+          {subtitle}
         </p>
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
