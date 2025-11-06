@@ -50,168 +50,270 @@ function Login() {
   const signUpText = loginData?.sign_up || 'Not a user yet?';
   const demoLink = loginData?.link;
 
+  // Format description with bold region names
+  const formatDescription = () => {
+    if (!regions || regions.length === 0) return description;
+    
+    let formattedText = 'Select ';
+    regions.forEach((region, index) => {
+      const regionName = region.select;
+      const providers = region.group?.map(g => {
+        const name = g.link?.title || '';
+        if (name.includes('AWS')) return 'AWS';
+        if (name.includes('Azure')) return 'Azure';
+        if (name.includes('Google') || name.includes('GCP')) return 'GCP';
+        return name;
+      }).join(', ') || '';
+      
+      formattedText += `**${regionName}**`;
+      if (providers) {
+        formattedText += ` (${providers})`;
+      }
+      
+      if (index < regions.length - 1) {
+        formattedText += '; ';
+      } else {
+        formattedText += ' to continue.';
+      }
+    });
+    
+    return formattedText;
+  };
+
+  const renderDescription = () => {
+    const text = formatDescription();
+    const parts = text.split(/(\*\*.*?\*\*)/g);
+    
+    return parts.map((part, index) => {
+      if (part.startsWith('**') && part.endsWith('**')) {
+        return <strong key={index}>{part.slice(2, -2)}</strong>;
+      }
+      return <span key={index}>{part}</span>;
+    });
+  };
+
   if (loading) return <div style={{ padding: '100px 20px', textAlign: 'center', color: 'white' }}>Loading...</div>;
 
   return (
     <div style={{ 
       display: 'flex',
-      alignItems: 'center',
       justifyContent: 'center',
       minHeight: '70vh',
-      padding: '60px 20px',
+      padding: '60px 16px',
       color: 'white'
     }}>
       <div style={{
-        width: '100%',
-        maxWidth: '850px',
-        backgroundColor: '#2b2537',
-        padding: '60px 50px',
-        borderRadius: '12px',
-        boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)'
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: '36px',
+        maxWidth: '100%'
       }}>
-        <h1 style={{ 
-          fontSize: '3rem', 
-          marginBottom: '20px',
-          textAlign: 'center',
-          color: '#ffffff',
-          fontWeight: '600'
+        {/* Title and Description */}
+        <div style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '16px',
+          width: '100%',
+          maxWidth: '428px',
+          padding: '0 16px'
         }}>
-          {title}
-        </h1>
-        <p style={{ 
-          textAlign: 'center', 
-          color: '#b8b3c1', 
-          marginBottom: '50px',
-          fontSize: '16px',
-          lineHeight: '1.6'
-        }}>
-          {description}
-        </p>
-
-        {/* Region Dropdown */}
-        {regions.length > 0 && (
-          <div style={{ marginBottom: '40px' }}>
-            <label style={{ 
-              display: 'block',
-              fontSize: '18px',
-              color: '#ffffff',
-              marginBottom: '16px',
-              fontWeight: '500'
-            }}>
-              Choose your region
-            </label>
-            <select
-              value={selectedRegion}
-              onChange={handleRegionChange}
-              style={{
-                width: '100%',
-                padding: '16px 20px',
-                backgroundColor: '#3d3548',
-                border: 'none',
-                borderRadius: '8px',
-                color: '#ffffff',
-                fontSize: '16px',
-                cursor: 'pointer',
-                appearance: 'none',
-                backgroundImage: `url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")`,
-                backgroundRepeat: 'no-repeat',
-                backgroundPosition: 'right 20px center',
-                outline: 'none'
-              }}
-            >
-              {regions.map((region, index) => (
-                <option key={region._metadata?.uid || index} value={index}>
-                  {region.select}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
-
-        {/* Cloud Provider Buttons */}
-        {regions[selectedRegion]?.group && (
-          <div style={{ 
-            display: 'flex', 
-            flexDirection: 'column', 
-            gap: '16px',
-            marginBottom: '32px'
+          <h1 style={{ 
+            fontSize: '2rem',
+            margin: 0,
+            textAlign: 'center',
+            color: '#ffffff',
+            fontWeight: '600',
+            lineHeight: '1.2'
           }}>
-            {regions[selectedRegion].group.map((provider, providerIndex) => (
-              <a
-                key={provider._metadata?.uid || providerIndex}
-                href={provider.link?.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '16px',
-                  padding: '20px',
-                  backgroundColor: '#3d3548',
-                  border: 'none',
-                  borderRadius: '8px',
-                  textDecoration: 'none',
-                  transition: 'all 0.3s',
-                  cursor: 'pointer'
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.backgroundColor = '#4a4153';
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.backgroundColor = '#3d3548';
-                  e.currentTarget.style.transform = 'translateY(0)';
-                }}
-              >
-                {provider.file?.url && (
-                  <img
-                    src={provider.file.url}
-                    alt={provider.file.title}
-                    style={{
-                      height: '32px',
-                      width: 'auto',
-                      maxWidth: '48px',
-                      objectFit: 'contain'
-                    }}
-                  />
-                )}
-                <span style={{ 
-                  color: '#ffffff', 
-                  fontSize: '18px',
-                  fontWeight: '500'
-                }}>
-                  {provider.link?.title}
-                </span>
-              </a>
-            ))}
-          </div>
-        )}
-
-        {/* Sign up and demo links */}
-        <div style={{ 
-          marginTop: '24px',
-          textAlign: 'center'
-        }}>
+            {title}
+          </h1>
           <p style={{ 
-            fontSize: '16px',
-            color: '#9a95a3',
-            margin: 0
+            textAlign: 'center', 
+            color: '#b8b3c1',
+            fontSize: '14px',
+            lineHeight: '1.4',
+            margin: 0,
+            fontWeight: '400'
           }}>
-            {signUpText}{' '}
-            {demoLink && (
-              <a 
-                href={demoLink.href}
-                style={{
-                  color: '#ffffff',
-                  textDecoration: 'underline',
-                  fontWeight: '500'
-                }}
-              >
-                {demoLink.title}
-              </a>
-            )}
+            {renderDescription()}
           </p>
+        </div>
+
+        {/* Card Container */}
+        <div style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '31px',
+          backgroundColor: '#1e1a24',
+          padding: '16px',
+          width: '100%',
+          maxWidth: '375px'
+        }}>
+          {/* Region Selector */}
+          {regions.length > 0 && (
+            <div>
+              <div style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8px'
+              }}>
+                <label style={{ 
+                  fontSize: '14px',
+                  color: '#ffffff',
+                  fontWeight: '400',
+                  lineHeight: '1.4'
+                }}>
+                  Choose your region
+                </label>
+                <select
+                  value={selectedRegion}
+                  onChange={handleRegionChange}
+                  style={{
+                    width: '100%',
+                    height: '40px',
+                    padding: '0 16px',
+                    backgroundColor: '#2b2537',
+                    border: 'none',
+                    color: '#ffffff',
+                    fontSize: '14px',
+                    cursor: 'pointer',
+                    appearance: 'none',
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cmask id='a' width='16' height='16' x='0' y='0' maskUnits='userSpaceOnUse'%3E%3Cpath fill='%23D9D9D9' d='M16 0H0v16h16z'/%3E%3C/mask%3E%3Cg mask='url(%23a)'%3E%3Cpath fill='white' d='m10.65 14.667 1.183-1.184L6.35 8l5.483-5.483-1.183-1.183L3.983 8l6.667 6.667Z'/%3E%3C/g%3E%3C/svg%3E")`,
+                    backgroundRepeat: 'no-repeat',
+                    backgroundPosition: 'right 16px center',
+                    backgroundSize: '12px',
+                    outline: 'none',
+                    transition: 'all 0.2s',
+                    lineHeight: '1.4'
+                  }}
+                  onFocus={(e) => {
+                    e.currentTarget.style.boxShadow = '0 0 0 2px #9b87f5';
+                  }}
+                  onBlur={(e) => {
+                    e.currentTarget.style.boxShadow = 'none';
+                  }}
+                >
+                  {regions.map((region, index) => (
+                    <option key={region._metadata?.uid || index} value={index}>
+                      {region.select}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          )}
+
+          {/* Separator */}
+          <hr style={{
+            width: '100%',
+            border: 'none',
+            borderTop: '1px solid rgba(255, 255, 255, 0.19)',
+            margin: 0
+          }} />
+
+          {/* Cloud Provider Buttons */}
+          {regions[selectedRegion]?.group && (
+            <div style={{ 
+              display: 'flex', 
+              flexDirection: 'column', 
+              gap: '31px'
+            }}>
+              {regions[selectedRegion].group.map((provider, providerIndex) => (
+                <a
+                  key={provider._metadata?.uid || providerIndex}
+                  href={provider.link?.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Sign in with ${provider.link?.title} (opens in new tab)`}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '10px',
+                    height: '52px',
+                    width: '100%',
+                    backgroundColor: '#2b2537',
+                    border: 'none',
+                    textDecoration: 'none',
+                    transition: 'all 0.2s',
+                    cursor: 'pointer',
+                    outline: 'none'
+                  }}
+                  onMouseOver={(e) => {
+                    e.currentTarget.style.backgroundColor = 'rgba(55, 65, 81, 0.5)';
+                  }}
+                  onMouseOut={(e) => {
+                    e.currentTarget.style.backgroundColor = '#2b2537';
+                  }}
+                  onFocus={(e) => {
+                    e.currentTarget.style.boxShadow = '0 0 0 2px #9b87f5';
+                  }}
+                  onBlur={(e) => {
+                    e.currentTarget.style.boxShadow = 'none';
+                  }}
+                >
+                  {provider.file?.url && (
+                    <img
+                      src={provider.file.url}
+                      alt={provider.file.title || ''}
+                      loading="lazy"
+                      style={{
+                        width: '24px',
+                        height: '24px',
+                        objectFit: 'contain'
+                      }}
+                    />
+                  )}
+                  <p style={{ 
+                    color: '#ffffff', 
+                    fontSize: '14px',
+                    fontWeight: '400',
+                    lineHeight: '1.4',
+                    margin: 0
+                  }}>
+                    {provider.link?.title}
+                  </p>
+                </a>
+              ))}
+            </div>
+          )}
+
+          {/* Sign up and demo links */}
+          <div>
+            <p style={{ 
+              textAlign: 'center',
+              fontSize: '14px',
+              color: '#b8b3c1',
+              lineHeight: '1.5',
+              fontWeight: '400',
+              margin: 0
+            }}>
+              <span>{signUpText} </span>
+              {demoLink && (
+                <a 
+                  href={demoLink.href}
+                  target="_self"
+                  title="Request a demo"
+                  style={{
+                    color: '#ffffff',
+                    textDecoration: 'underline',
+                    textUnderlineOffset: '2px',
+                    transition: 'color 0.2s',
+                    fontWeight: '400'
+                  }}
+                  onMouseOver={(e) => {
+                    e.currentTarget.style.color = '#ffffff';
+                  }}
+                  onMouseOut={(e) => {
+                    e.currentTarget.style.color = '#ffffff';
+                  }}
+                >
+                  {demoLink.title}
+                </a>
+              )}
+            </p>
+          </div>
         </div>
       </div>
     </div>
