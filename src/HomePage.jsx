@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import HeroSlider from './components/HeroSlider.jsx';
 import '../Style/section-buckets.css';
 
 function Home() {
@@ -153,6 +154,9 @@ function Home() {
 
   return (
     <div style={{ fontFamily: 'Arial, sans-serif' }}>
+      {/* Hero Slider */}
+      <HeroSlider />
+      
       {/* Render page components */}
       {homeData.page_components?.map((component, index) => {
         if (component.hero_banner) return renderHeroBanner(component);
