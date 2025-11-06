@@ -77,7 +77,17 @@ function HeroSlider({ slides = [] }) {
                 className="slide"
                 role="group"
                 aria-roledescription="slide"
+                style={{
+                  backgroundImage: slide.backgroundImage ? `url(${slide.backgroundImage})` : 'none',
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                  backgroundRepeat: 'no-repeat'
+                }}
               >
+                {/* Overlay for better text readability */}
+                {slide.backgroundImage && (
+                  <div className="slide-overlay"></div>
+                )}
                 <div className="slide-content">
                   <h2 className="slide-title">{slide.title}</h2>
                   {slide.description && (

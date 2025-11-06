@@ -163,7 +163,8 @@ function Home() {
           title: banner.banner_title || '',
           description: banner.banner_description || '',
           buttonText: banner.call_to_action?.title || '',
-          buttonLink: banner.call_to_action?.href || '#'
+          buttonLink: banner.call_to_action?.href || '#',
+          backgroundImage: banner.banner_image?.url || ''
         };
       } else if (component.section_with_buckets) {
         const section = component.section_with_buckets;
@@ -171,7 +172,8 @@ function Home() {
           title: section.title_h2 || '',
           description: section.description || '',
           buttonText: section.buckets?.[0]?.call_to_action?.[0]?.title || '',
-          buttonLink: section.buckets?.[0]?.call_to_action?.[0]?.href || '#'
+          buttonLink: section.buckets?.[0]?.call_to_action?.[0]?.href || '#',
+          backgroundImage: ''
         };
       }
       // Fallback for other component types
@@ -179,7 +181,8 @@ function Home() {
         title: 'Section',
         description: '',
         buttonText: 'Learn more',
-        buttonLink: '#'
+        buttonLink: '#',
+        backgroundImage: ''
       };
     }) || [];
 
