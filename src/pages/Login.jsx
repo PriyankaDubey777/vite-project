@@ -120,11 +120,11 @@ function Login() {
           padding: '0 16px'
         }}>
           <h1 style={{ 
-            fontSize: '3.5rem',
+            fontSize: '2.5rem',
             margin: 0,
             textAlign: 'center',
             color: '#ffffff',
-            fontWeight: '700',
+            fontWeight: '500',
             letterSpacing: '-0.02em'
           }}>
             {title}
@@ -175,16 +175,17 @@ function Login() {
                     width: '100%',
                     height: '52px',
                     padding: '0 20px',
+                    paddingRight: '50px',
                     backgroundColor: '#2b2537',
                     border: 'none',
                     color: '#ffffff',
                     fontSize: '17px',
                     cursor: 'pointer',
                     appearance: 'none',
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cmask id='a' width='16' height='16' x='0' y='0' maskUnits='userSpaceOnUse'%3E%3Cpath fill='%23D9D9D9' d='M16 0H0v16h16z'/%3E%3C/mask%3E%3Cg mask='url(%23a)'%3E%3Cpath fill='white' d='m10.65 14.667 1.183-1.184L6.35 8l5.483-5.483-1.183-1.183L3.983 8l6.667 6.667Z'/%3E%3C/g%3E%3C/svg%3E")`,
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cmask id='a' width='16' height='16' x='0' y='0' maskUnits='userSpaceOnUse' style='mask-type:alpha'%3E%3Cpath fill='%23D9D9D9' d='M16 0H0v16h16z'/%3E%3C/mask%3E%3Cg mask='url(%23a)' transform='rotate(-90 8 8)'%3E%3Cpath fill='white' d='m10.65 14.667 1.183-1.184L6.35 8l5.483-5.483-1.183-1.183L3.983 8l6.667 6.667Z'/%3E%3C/g%3E%3C/svg%3E")`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'right 20px center',
-                    backgroundSize: '14px',
+                    backgroundSize: '12px',
                     outline: 'none',
                     transition: 'all 0.2s',
                     lineHeight: '1.4',
