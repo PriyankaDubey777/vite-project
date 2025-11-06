@@ -220,7 +220,7 @@ nav > div:nth-child(3) ul li a,
 nav > div:nth-child(3) ul li a:visited {
     text-decoration: none;
     padding: 10px 24px;
-    border-radius: 4px;
+    border-radius: 0;
     font-size: 18px;
     font-weight: 500;
     transition: all 0.2s;

@@ -150,7 +150,7 @@ function Login() {
           padding: '32px 24px',
           width: '100%',
           maxWidth: '480px',
-          borderRadius: '8px'
+          borderRadius: '0'
         }}>
           {/* Region Selector */}
           {regions.length > 0 && (
@@ -189,7 +189,7 @@ function Login() {
                     outline: 'none',
                     transition: 'all 0.2s',
                     lineHeight: '1.4',
-                    borderRadius: '6px',
+                    borderRadius: '0',
                     fontWeight: '500'
                   }}
                   onFocus={(e) => {
@@ -240,11 +240,11 @@ function Login() {
                     width: '100%',
                     backgroundColor: '#2b2537',
                     border: 'none',
-                    textDecoration: 'none',
-                    transition: 'all 0.2s',
-                    cursor: 'pointer',
-                    outline: 'none',
-                    borderRadius: '6px'
+                  textDecoration: 'none',
+                  transition: 'all 0.2s',
+                  cursor: 'pointer',
+                  outline: 'none',
+                  borderRadius: '0'
                   }}
                   onMouseOver={(e) => {
                     e.currentTarget.style.backgroundColor = '#3a3145';
