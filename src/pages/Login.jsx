@@ -100,41 +100,42 @@ function Login() {
       justifyContent: 'center',
       minHeight: '70vh',
       padding: '60px 16px',
-      color: 'white'
+      color: 'white',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
     }}>
       <div style={{
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        gap: '36px',
+        gap: '48px',
         maxWidth: '100%'
       }}>
         {/* Title and Description */}
         <div style={{
           display: 'flex',
           flexDirection: 'column',
-          gap: '16px',
+          gap: '24px',
           width: '100%',
-          maxWidth: '428px',
+          maxWidth: '550px',
           padding: '0 16px'
         }}>
           <h1 style={{ 
-            fontSize: '2rem',
+            fontSize: '3.5rem',
             margin: 0,
             textAlign: 'center',
             color: '#ffffff',
-            fontWeight: '600',
-            lineHeight: '1.2'
+            fontWeight: '700',
+            letterSpacing: '-0.02em'
           }}>
             {title}
           </h1>
           <p style={{ 
             textAlign: 'center', 
-            color: '#b8b3c1',
-            fontSize: '14px',
-            lineHeight: '1.4',
+            color: '#d1ccd9',
+            fontSize: '20px',
             margin: 0,
-            fontWeight: '400'
+            fontWeight: '400',
+            lineHeight: '1.6'
           }}>
             {renderDescription()}
           </p>
@@ -144,11 +145,12 @@ function Login() {
         <div style={{
           display: 'flex',
           flexDirection: 'column',
-          gap: '31px',
+          gap: '36px',
           backgroundColor: '#1e1a24',
-          padding: '16px',
+          padding: '32px 24px',
           width: '100%',
-          maxWidth: '375px'
+          maxWidth: '480px',
+          borderRadius: '8px'
         }}>
           {/* Region Selector */}
           {regions.length > 0 && (
@@ -156,12 +158,12 @@ function Login() {
               <div style={{
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '8px'
+                gap: '12px'
               }}>
                 <label style={{ 
-                  fontSize: '14px',
+                  fontSize: '18px',
                   color: '#ffffff',
-                  fontWeight: '400',
+                  fontWeight: '500',
                   lineHeight: '1.4'
                 }}>
                   Choose your region
@@ -171,24 +173,26 @@ function Login() {
                   onChange={handleRegionChange}
                   style={{
                     width: '100%',
-                    height: '40px',
-                    padding: '0 16px',
+                    height: '52px',
+                    padding: '0 20px',
                     backgroundColor: '#2b2537',
                     border: 'none',
                     color: '#ffffff',
-                    fontSize: '14px',
+                    fontSize: '17px',
                     cursor: 'pointer',
                     appearance: 'none',
                     backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cmask id='a' width='16' height='16' x='0' y='0' maskUnits='userSpaceOnUse'%3E%3Cpath fill='%23D9D9D9' d='M16 0H0v16h16z'/%3E%3C/mask%3E%3Cg mask='url(%23a)'%3E%3Cpath fill='white' d='m10.65 14.667 1.183-1.184L6.35 8l5.483-5.483-1.183-1.183L3.983 8l6.667 6.667Z'/%3E%3C/g%3E%3C/svg%3E")`,
                     backgroundRepeat: 'no-repeat',
-                    backgroundPosition: 'right 16px center',
-                    backgroundSize: '12px',
+                    backgroundPosition: 'right 20px center',
+                    backgroundSize: '14px',
                     outline: 'none',
                     transition: 'all 0.2s',
-                    lineHeight: '1.4'
+                    lineHeight: '1.4',
+                    borderRadius: '6px',
+                    fontWeight: '500'
                   }}
                   onFocus={(e) => {
-                    e.currentTarget.style.boxShadow = '0 0 0 2px #9b87f5';
+                    e.currentTarget.style.boxShadow = '0 0 0 3px #9b87f5';
                   }}
                   onBlur={(e) => {
                     e.currentTarget.style.boxShadow = 'none';
@@ -217,7 +221,7 @@ function Login() {
             <div style={{ 
               display: 'flex', 
               flexDirection: 'column', 
-              gap: '31px'
+              gap: '20px'
             }}>
               {regions[selectedRegion].group.map((provider, providerIndex) => (
                 <a
@@ -230,24 +234,27 @@ function Login() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    gap: '10px',
-                    height: '52px',
+                    gap: '14px',
+                    height: '64px',
                     width: '100%',
                     backgroundColor: '#2b2537',
                     border: 'none',
                     textDecoration: 'none',
                     transition: 'all 0.2s',
                     cursor: 'pointer',
-                    outline: 'none'
+                    outline: 'none',
+                    borderRadius: '6px'
                   }}
                   onMouseOver={(e) => {
-                    e.currentTarget.style.backgroundColor = 'rgba(55, 65, 81, 0.5)';
+                    e.currentTarget.style.backgroundColor = '#3a3145';
+                    e.currentTarget.style.transform = 'translateY(-1px)';
                   }}
                   onMouseOut={(e) => {
                     e.currentTarget.style.backgroundColor = '#2b2537';
+                    e.currentTarget.style.transform = 'translateY(0)';
                   }}
                   onFocus={(e) => {
-                    e.currentTarget.style.boxShadow = '0 0 0 2px #9b87f5';
+                    e.currentTarget.style.boxShadow = '0 0 0 3px #9b87f5';
                   }}
                   onBlur={(e) => {
                     e.currentTarget.style.boxShadow = 'none';
@@ -259,18 +266,19 @@ function Login() {
                       alt={provider.file.title || ''}
                       loading="lazy"
                       style={{
-                        width: '24px',
-                        height: '24px',
+                        width: '28px',
+                        height: '28px',
                         objectFit: 'contain'
                       }}
                     />
                   )}
                   <p style={{ 
                     color: '#ffffff', 
-                    fontSize: '14px',
-                    fontWeight: '400',
+                    fontSize: '17px',
+                    fontWeight: '500',
                     lineHeight: '1.4',
-                    margin: 0
+                    margin: 0,
+                    letterSpacing: '-0.01em'
                   }}>
                     {provider.link?.title}
                   </p>
@@ -283,9 +291,9 @@ function Login() {
           <div>
             <p style={{ 
               textAlign: 'center',
-              fontSize: '14px',
-              color: '#b8b3c1',
-              lineHeight: '1.5',
+              fontSize: '16px',
+              color: '#d1ccd9',
+              lineHeight: '1.6',
               fontWeight: '400',
               margin: 0
             }}>
@@ -298,12 +306,12 @@ function Login() {
                   style={{
                     color: '#ffffff',
                     textDecoration: 'underline',
-                    textUnderlineOffset: '2px',
-                    transition: 'color 0.2s',
-                    fontWeight: '400'
+                    textUnderlineOffset: '3px',
+                    transition: 'all 0.2s',
+                    fontWeight: '500'
                   }}
                   onMouseOver={(e) => {
-                    e.currentTarget.style.color = '#ffffff';
+                    e.currentTarget.style.color = '#9b87f5';
                   }}
                   onMouseOut={(e) => {
                     e.currentTarget.style.color = '#ffffff';
