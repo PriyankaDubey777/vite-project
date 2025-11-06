@@ -1,40 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import '../../Style/hero-slider.css';
 
-function HeroSlider() {
+function HeroSlider({ slides = [] }) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [progress, setProgress] = useState(0);
   const intervalRef = useRef(null);
   const progressIntervalRef = useRef(null);
 
-  // Slide data - you can fetch this from Contentstack later
-  const slides = [
-    {
-      title: "The world's best digital experiences start here",
-      description: "",
-      buttonText: "Product overview",
-      buttonLink: "/platform"
-    },
-    {
-      title: "Unlock your future",
-      description: "Seamlessly integrate intelligent agents, AI-powered automation and advanced workflows, all in one platform",
-      buttonText: "Agent OS",
-      buttonLink: "/platforms/ai"
-    },
-    {
-      title: "Welcome to the Context Economy",
-      description: "One-size-fits-all digital experiences are over. Adapting to customers in the moment is critical.",
-      buttonText: "Join us",
-      buttonLink: "/blog/announcements/welcome-to-the-context-economy"
-    },
-    {
-      title: "Modernize your CMS",
-      description: "Create experiences faster across more channels with an easy-to-use, future-ready platform",
-      buttonText: "Explore the platform",
-      buttonLink: "/platforms/headless-cms"
-    }
-  ];
+  // If no slides provided, return null
+  if (!slides || slides.length === 0) {
+    return null;
+  }
 
   const SLIDE_DURATION = 5000; // 5 seconds per slide
   const PROGRESS_INTERVAL = 50; // Update progress every 50ms

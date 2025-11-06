@@ -152,13 +152,44 @@ function Home() {
   
   const homeData = data.entry;
 
+  // Prepare slides from first 4 sections (regardless of type)
+  const heroSlides = homeData.page_components
+    ?.slice(0, 4)
+    .map(component => {
+      // Extract data based on component type
+      if (component.hero_banner) {
+        const banner = component.hero_banner;
+        return {
+          title: banner.banner_title || '',
+          description: banner.banner_description || '',
+          buttonText: banner.call_to_action?.title || '',
+          buttonLink: banner.call_to_action?.href || '#'
+        };
+      } else if (component.section_with_buckets) {
+        const section = component.section_with_buckets;
+        return {
+          title: section.title_h2 || '',
+          description: section.description || '',
+          buttonText: section.buckets?.[0]?.call_to_action?.[0]?.title || '',
+          buttonLink: section.buckets?.[0]?.call_to_action?.[0]?.href || '#'
+        };
+      }
+      // Fallback for other component types
+      return {
+        title: 'Section',
+        description: '',
+        buttonText: 'Learn more',
+        buttonLink: '#'
+      };
+    }) || [];
+
   return (
     <div style={{ fontFamily: 'Arial, sans-serif' }}>
-      {/* Hero Slider */}
-      <HeroSlider />
+      {/* Hero Slider with first 4 sections */}
+      <HeroSlider slides={heroSlides} />
       
-      {/* Render page components */}
-      {homeData.page_components?.map((component, index) => {
+      {/* Render remaining page components (skip first 4 sections since they're in the slider) */}
+      {homeData.page_components?.slice(4).map((component, index) => {
         if (component.hero_banner) return renderHeroBanner(component);
         return null;
       })}
