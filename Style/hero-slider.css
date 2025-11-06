@@ -44,11 +44,14 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 24px;
     text-align: center;
+    width: 100%;
     max-width: 1070px;
+    margin: 0 auto;
+    padding: 0 20px;
     z-index: 10;
-    margin-bottom: 112px;
 }
 
 .slide-title {
@@ -237,10 +240,6 @@
 
     .slide-description {
         font-size: 16px;
-    }
-
-    .slide-content {
-        margin-bottom: 80px;
     }
 
     .pagination-dots {
