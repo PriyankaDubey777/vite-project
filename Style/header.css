@@ -2,6 +2,7 @@
 header {
     width: 100%;
     z-index: 1000;
+    overflow: visible;
 }
 
 /* Top Bar - Quick Links Section */
