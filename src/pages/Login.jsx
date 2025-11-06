@@ -7,6 +7,7 @@ function Login() {
   const [pageData, setPageData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [fetchError, setFetchError] = useState(null);
+  const [selectedRegion, setSelectedRegion] = useState(0);
   const navigate = useNavigate();
 
   const apiUrl = 'https://cdn.contentstack.io/v3/content_types/log_in/entries';
@@ -37,33 +38,8 @@ function Login() {
       });
   }, []);
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-    setError(''); // Clear error when user types
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setIsLoading(true);
-    setError('');
-
-    // Basic validation
-    if (!formData.email || !formData.password) {
-      setError('Please fill in all fields');
-      setIsLoading(false);
-      return;
-    }
-
-    // Simulate login (replace with actual authentication)
-    setTimeout(() => {
-      console.log('Login attempt:', formData);
-      // Successful login - redirect to home
-      navigate('/');
-      setIsLoading(false);
-    }, 1000);
+  const handleRegionChange = (e) => {
+    setSelectedRegion(parseInt(e.target.value));
   };
 
   // Get page content from Contentstack
@@ -87,158 +63,155 @@ function Login() {
     }}>
       <div style={{
         width: '100%',
-        maxWidth: '900px',
-        backgroundColor: '#1a1824',
-        padding: '50px 40px',
+        maxWidth: '850px',
+        backgroundColor: '#2b2537',
+        padding: '60px 50px',
         borderRadius: '12px',
-        border: '1px solid rgba(169, 147, 255, 0.2)',
         boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)'
       }}>
         <h1 style={{ 
-          fontSize: '2.5rem', 
-          marginBottom: '10px',
+          fontSize: '3rem', 
+          marginBottom: '20px',
           textAlign: 'center',
-          color: '#ffffff'
+          color: '#ffffff',
+          fontWeight: '600'
         }}>
           {title}
         </h1>
         <p style={{ 
           textAlign: 'center', 
           color: '#b8b3c1', 
-          marginBottom: '40px',
+          marginBottom: '50px',
           fontSize: '16px',
           lineHeight: '1.6'
         }}>
           {description}
         </p>
 
-        {/* Render regions and cloud providers */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
-          {regions.map((region, regionIndex) => (
-            <div key={region._metadata?.uid || regionIndex}>
-              <h3 style={{ 
-                fontSize: '1.5rem', 
-                marginBottom: '20px',
-                color: '#a993ff',
-                fontWeight: '600'
-              }}>
-                {region.select}
-              </h3>
-              
-              <div style={{ 
-                display: 'grid', 
-                gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
-                gap: '16px'
-              }}>
-                {region.group?.map((provider, providerIndex) => (
-                  <a
-                    key={provider._metadata?.uid || providerIndex}
-                    href={provider.link?.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+        {/* Region Dropdown */}
+        {regions.length > 0 && (
+          <div style={{ marginBottom: '40px' }}>
+            <label style={{ 
+              display: 'block',
+              fontSize: '18px',
+              color: '#ffffff',
+              marginBottom: '16px',
+              fontWeight: '500'
+            }}>
+              Choose your region
+            </label>
+            <select
+              value={selectedRegion}
+              onChange={handleRegionChange}
+              style={{
+                width: '100%',
+                padding: '16px 20px',
+                backgroundColor: '#3d3548',
+                border: 'none',
+                borderRadius: '8px',
+                color: '#ffffff',
+                fontSize: '16px',
+                cursor: 'pointer',
+                appearance: 'none',
+                backgroundImage: `url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")`,
+                backgroundRepeat: 'no-repeat',
+                backgroundPosition: 'right 20px center',
+                outline: 'none'
+              }}
+            >
+              {regions.map((region, index) => (
+                <option key={region._metadata?.uid || index} value={index}>
+                  {region.select}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        {/* Cloud Provider Buttons */}
+        {regions[selectedRegion]?.group && (
+          <div style={{ 
+            display: 'flex', 
+            flexDirection: 'column', 
+            gap: '16px',
+            marginBottom: '32px'
+          }}>
+            {regions[selectedRegion].group.map((provider, providerIndex) => (
+              <a
+                key={provider._metadata?.uid || providerIndex}
+                href={provider.link?.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '16px',
+                  padding: '20px',
+                  backgroundColor: '#3d3548',
+                  border: 'none',
+                  borderRadius: '8px',
+                  textDecoration: 'none',
+                  transition: 'all 0.3s',
+                  cursor: 'pointer'
+                }}
+                onMouseOver={(e) => {
+                  e.currentTarget.style.backgroundColor = '#4a4153';
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                }}
+                onMouseOut={(e) => {
+                  e.currentTarget.style.backgroundColor = '#3d3548';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                }}
+              >
+                {provider.file?.url && (
+                  <img
+                    src={provider.file.url}
+                    alt={provider.file.title}
                     style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      padding: '24px',
-                      backgroundColor: '#0d0b14',
-                      border: '1px solid rgba(169, 147, 255, 0.2)',
-                      borderRadius: '8px',
-                      textDecoration: 'none',
-                      transition: 'all 0.3s',
-                      cursor: 'pointer'
+                      height: '32px',
+                      width: 'auto',
+                      maxWidth: '48px',
+                      objectFit: 'contain'
                     }}
-                    onMouseOver={(e) => {
-                      e.currentTarget.style.borderColor = '#a993ff';
-                      e.currentTarget.style.backgroundColor = 'rgba(169, 147, 255, 0.05)';
-                      e.currentTarget.style.transform = 'translateY(-2px)';
-                    }}
-                    onMouseOut={(e) => {
-                      e.currentTarget.style.borderColor = 'rgba(169, 147, 255, 0.2)';
-                      e.currentTarget.style.backgroundColor = '#0d0b14';
-                      e.currentTarget.style.transform = 'translateY(0)';
-                    }}
-                  >
-                    {provider.file?.url && (
-                      <img
-                        src={provider.file.url}
-                        alt={provider.file.title}
-                        style={{
-                          height: '50px',
-                          width: 'auto',
-                          maxWidth: '150px',
-                          marginBottom: '12px',
-                          objectFit: 'contain'
-                        }}
-                      />
-                    )}
-                    <span style={{ 
-                      color: '#b8b3c1', 
-                      fontSize: '14px',
-                      textAlign: 'center',
-                      fontWeight: '500'
-                    }}>
-                      {provider.link?.title}
-                    </span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+                  />
+                )}
+                <span style={{ 
+                  color: '#ffffff', 
+                  fontSize: '18px',
+                  fontWeight: '500'
+                }}>
+                  {provider.link?.title}
+                </span>
+              </a>
+            ))}
+          </div>
+        )}
 
         {/* Sign up and demo links */}
         <div style={{ 
-          marginTop: '40px', 
-          paddingTop: '32px',
-          borderTop: '1px solid rgba(169, 147, 255, 0.1)',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '16px',
-          alignItems: 'center'
+          marginTop: '24px',
+          textAlign: 'center'
         }}>
           <p style={{ 
-            textAlign: 'center', 
-            fontSize: '15px',
-            color: '#b8b3c1',
+            fontSize: '16px',
+            color: '#9a95a3',
             margin: 0
           }}>
             {signUpText}{' '}
-            <a href="/contact" style={{ 
-              color: '#a993ff', 
-              textDecoration: 'none',
-              fontWeight: '600'
-            }}>
-              Sign up
-            </a>
+            {demoLink && (
+              <a 
+                href={demoLink.href}
+                style={{
+                  color: '#ffffff',
+                  textDecoration: 'underline',
+                  fontWeight: '500'
+                }}
+              >
+                {demoLink.title}
+              </a>
+            )}
           </p>
-
-          {demoLink && (
-            <a 
-              href={demoLink.href}
-              style={{
-                display: 'inline-block',
-                padding: '12px 28px',
-                backgroundColor: 'transparent',
-                color: '#a993ff',
-                border: '2px solid #a993ff',
-                borderRadius: '6px',
-                textDecoration: 'none',
-                fontSize: '15px',
-                fontWeight: '600',
-                transition: 'all 0.3s'
-              }}
-              onMouseOver={(e) => {
-                e.target.style.backgroundColor = 'rgba(169, 147, 255, 0.1)';
-              }}
-              onMouseOut={(e) => {
-                e.target.style.backgroundColor = 'transparent';
-              }}
-            >
-              {demoLink.title}
-            </a>
-          )}
         </div>
       </div>
     </div>
