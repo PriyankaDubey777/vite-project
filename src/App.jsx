@@ -1,18 +1,28 @@
-
 import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
-import Home from './HomePage.jsx'
-import './index.css'
+import ScrollToTop from './components/ScrollToTop.jsx';
+import Home from './pages/Home.jsx';
+import Login from './pages/Login.jsx';
+import NotFound from './pages/NotFound.jsx';
+import './index.css';
 
 function App() {
   return (
-    <div style={{ padding: '0px', backgroundColor: 'black', color: 'white' }}>
+    <Router>
+      <ScrollToTop />
+      <div style={{ padding: '0px', backgroundColor: 'black', color: 'white' }}>
         <Header />
-        <Home />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
         <Footer />
-    </div>
+      </div>
+    </Router>
   );
 }
 
-export default App
+export default App;
