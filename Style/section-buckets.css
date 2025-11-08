@@ -1,33 +1,35 @@
 /* Section with Buckets Container */
 .section-with-buckets {
-    max-width: 1440px;
+    max-width: 1920px;
     margin: 0 auto;
-    padding: 80px 72px;
-    background-color: #080707;
+    padding: 100px 72px;
+    background-color: #1a1a1a;
     text-align: left;
 }
 
 /* Section Title */
 .section-with-buckets h2 {
-    font-size: 3.5rem;
-    font-weight: 700;
+    font-size: 2rem;
+    font-weight: 500;
     line-height: 1.2;
     color: #ffffff;
-    margin: 0 0 40px 0;
-    max-width: 1200px;
+    margin: 0 0 48px 0;
+    max-width: 1400px;
 }
 
 .section-with-buckets h2 span {
-    color: #b8b3c1;
+    color: #9ca3af;
+    font-weight: 400;
 }
 
 /* Section Description */
 .section-with-buckets > p {
-    font-size: 1.25rem;
-    color: #b8b3c1;
+    font-size: 1.5rem;
+    color: #9ca3af;
     line-height: 1.6;
     margin: 0 0 50px 0;
-    max-width: 900px;
+    max-width: 1100px;
+    font-weight: 400;
 }
 
 /* Buckets Container */
@@ -40,10 +42,10 @@
 /* Individual Bucket */
 .bucket {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: center;
     gap: 20px;
-    margin-bottom: 40px;
+    margin-bottom: 48px;
 }
 
 /* Bucket Icon */
@@ -63,95 +65,435 @@
     flex-wrap: wrap;
 }
 
-/* Bucket CTA Links/Buttons */
-.bucket-cta {
+/* Bucket CTA Links/Buttons - Base styles */
+.section-with-buckets .bucket-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     text-decoration: none;
-    padding: 14px 32px;
-    border-radius: 4px;
-    font-size: 16px;
-    font-weight: 600;
+    padding: 14px 24px;
+    border-radius: 0;
+    font-size: 18px;
+    font-weight: 500;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     transition: all 0.3s ease;
-    display: inline-block;
     cursor: pointer;
-    border: 2px solid transparent;
+    border: none;
     text-align: center;
-    min-width: 180px;
+    position: relative;
+    width: fit-content;
+    white-space: nowrap;
+    min-height: 48px;
+    outline: none;
 }
 
-/* Primary CTA (Purple Button) */
-.bucket-cta:first-child {
-    background-color: #a993ff;
-    color: #1a1624;
-    border-color: #a993ff;
+/* First CTA - Purple/Amethyst */
+.section-with-buckets .bucket-cta:first-child {
+    background-color: #ac75ff;
+    color: #000000;
 }
 
-.bucket-cta:first-child:hover {
-    background-color: #9880f0;
-    border-color: #9880f0;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(169, 147, 255, 0.4);
+.section-with-buckets .bucket-cta:first-child:hover {
+    background-color: #9b5fff;
 }
 
-/* Secondary CTA (Outlined Button) */
-.bucket-cta:not(:first-child) {
-    background-color: transparent;
+/* Second CTA - Dark Gray */
+.section-with-buckets .bucket-cta:nth-child(2) {
+    background-color: #2a2537;
     color: #ffffff;
-    border-color: #ffffff;
 }
 
-.bucket-cta:not(:first-child):hover {
-    background-color: rgba(255, 255, 255, 0.1);
-    border-color: #a993ff;
-    color: #a993ff;
-    transform: translateY(-2px);
+.section-with-buckets .bucket-cta:nth-child(2):hover {
+    background-color: #3a3145;
+}
+
+/* Card buttons - match first 2 section bucket style */
+.section-card .bucket-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 0;
+    font-size: 18px;
+    font-weight: 500;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    text-align: center;
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    white-space: normal;
+    word-break: break-words;
+    min-height: 48px;
+    outline: none;
+}
+
+/* First card button - Purple/Amethyst */
+.section-card .bucket-cta:first-child {
+    background-color: #ac75ff;
+    color: #000000;
+}
+
+.section-card .bucket-cta:first-child:hover {
+    background-color: #9b5fff;
+}
+
+/* Second and other card buttons - Dark Gray */
+.section-card .bucket-cta:nth-child(n+2) {
+    background-color: #2a2537;
+    color: #ffffff;
+}
+
+.section-card .bucket-cta:nth-child(n+2):hover {
+    background-color: #3a3145;
+}
+
+.section-card .bucket-cta:active {
+    background-color: #1a1624;
+}
+
+.section-card .bucket-cta:focus-visible {
+    border: 1px solid #a993ff;
+    box-shadow: 0 0 0 3px rgba(169, 147, 255, 0.5);
+}
+
+.section-card .bucket-cta:disabled {
+    background-color: #4a4a4a;
+    color: #8a8a8a;
+    cursor: not-allowed;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* Sections Grid Container - for last 4 sections as cards */
+.sections-grid-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 80px 72px;
+    background-color: #080707;
+}
+
+.sections-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    width: 100%;
+}
+
+/* Individual Section Card */
+.section-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 16px;
+    padding-bottom: 24px;
+    background-color: #1a1624;
+    border-radius: 0;
+    transition: all 0.3s ease;
+    height: 540px;
+}
+
+.section-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(169, 147, 255, 0.2);
+}
+
+/* Content Section - Top */
+.section-card-content {
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 24px 0;
+}
+
+.section-card-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1;
+    margin: 0;
+}
+
+.section-card-description {
+    font-size: 1.125rem;
+    font-weight: 300;
+    color: #b8b3c1;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 412px;
+}
+
+.section-card-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Image Section - Bottom */
+.section-card-image-wrapper {
+    z-index: 10;
+    display: flex;
+    height: 280px;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+.section-card-image-container {
+    position: relative;
+    display: flex;
+    max-height: 100%;
+    max-width: 100%;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+}
+
+.section-card-icon {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
 }
 
 /* Responsive Design */
+@media (min-width: 1024px) {
+    .section-card {
+        height: 672px;
+    }
+    
+    .section-card-content {
+        padding: 32px 32px 0;
+    }
+    
+    .section-card-image-wrapper {
+        height: 100%;
+        max-height: 400px;
+    }
+}
+
 @media (max-width: 1200px) {
     .section-with-buckets {
-        padding: 60px 40px;
+        padding: 80px 40px;
     }
     
     .section-with-buckets h2 {
-        font-size: 3rem;
+        font-size: 1.875rem;
+    }
+    
+    .section-with-buckets > p {
+        font-size: 1.25rem;
+    }
+    
+    .sections-grid-container {
+        padding: 60px 40px;
+    }
+    
+    .sections-grid {
+        gap: 24px;
+    }
+    
+    .section-card-title {
+        font-size: 1.75rem;
     }
 }
 
 @media (max-width: 768px) {
     .section-with-buckets {
-        padding: 40px 20px;
+        padding: 60px 20px;
     }
     
     .section-with-buckets h2 {
-        font-size: 2rem;
+        font-size: 1.75rem;
+        margin-bottom: 32px;
+    }
+    
+    .section-with-buckets > p {
+        font-size: 1.125rem;
+        margin-bottom: 40px;
+    }
+    
+    .section-with-buckets .bucket-cta {
+        padding: 12px 20px;
+        font-size: 16px;
+        min-width: auto;
+    }
+    
+    .bucket {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    
+    .sections-grid-container {
+        padding: 40px 20px;
+    }
+    
+    .sections-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .section-card {
+        height: 540px;
+    }
+    
+    .section-card-title {
+        font-size: 1.5rem;
+    }
+    
+    .section-card-description {
+        font-size: 1rem;
+    }
+    
+    .section-card-image-wrapper {
+        height: 280px;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-with-buckets {
+        padding: 50px 16px;
+    }
+    
+    .section-with-buckets h2 {
+        font-size: 1.5rem;
         margin-bottom: 24px;
     }
     
     .section-with-buckets > p {
         font-size: 1rem;
-        margin-bottom: 30px;
     }
     
-    .bucket-cta {
-        padding: 12px 24px;
-        font-size: 14px;
-        min-width: 150px;
+    .section-with-buckets .bucket-cta {
+        width: 100%;
+        max-width: 100%;
+        font-size: 16px;
     }
     
     .bucket {
         flex-direction: column;
         gap: 12px;
     }
+    
+    .section-card {
+        height: auto;
+        min-height: 450px;
+    }
+    
+    .section-card-title {
+        font-size: 1.5rem;
+    }
+    
+    .section-card-description {
+        font-size: 0.938rem;
+    }
+    
+    .section-card-image-wrapper {
+        height: 200px;
+    }
+    
+    .section-card .bucket-cta {
+        width: 100%;
+    }
+}
+
+/* CTA Section - Reimagine possible */
+.cta-section {
+    width: 100%;
+    background: linear-gradient(180deg, #3d2a5c 0%, #2a4a6e 100%);
+    padding: 120px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cta-content {
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    text-align: center;
+}
+
+.cta-title {
+    font-size: 4rem;
+    font-weight: 400;
+    color: #ffffff;
+    line-height: 1.1;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.cta-description {
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: #b8b3c1;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 700px;
+}
+
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 28px;
+    background-color: #ac75ff;
+    color: #000000;
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 0;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    min-height: 48px;
+}
+
+.cta-button:hover {
+    background-color: #9b5fff;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+    .cta-section {
+        padding: 80px 20px;
+    }
+    
+    .cta-title {
+        font-size: 2.5rem;
+    }
+    
+    .cta-description {
+        font-size: 1.125rem;
+    }
 }
 
 @media (max-width: 480px) {
-    .section-with-buckets h2 {
-        font-size: 1.75rem;
+    .cta-section {
+        padding: 60px 16px;
     }
     
-    .bucket-cta {
+    .cta-title {
+        font-size: 2rem;
+    }
+    
+    .cta-description {
+        font-size: 1rem;
+    }
+    
+    .cta-button {
         width: 100%;
-        max-width: 280px;
+        max-width: 300px;
     }
 }
 

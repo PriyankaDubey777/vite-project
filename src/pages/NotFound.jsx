@@ -16,7 +16,7 @@ function NotFound() {
       <h1 style={{ 
         fontSize: '8rem', 
         margin: '0',
-        background: 'linear-gradient(135deg, #a993ff 0%, #6b5bb5 100%)',
+        background: 'linear-gradient(135deg, #ac75ff 0%, #6b5bb5 100%)',
         WebkitBackgroundClip: 'text',
         WebkitTextFillColor: 'transparent',
         backgroundClip: 'text'
@@ -33,8 +33,8 @@ function NotFound() {
         to="/"
         style={{
           padding: '14px 32px',
-          backgroundColor: '#a993ff',
-          color: '#1a1624',
+          backgroundColor: '#ac75ff',
+          color: '#000000',
           textDecoration: 'none',
           borderRadius: '4px',
           fontSize: '16px',
@@ -42,8 +42,8 @@ function NotFound() {
           transition: 'all 0.3s',
           display: 'inline-block'
         }}
-        onMouseOver={(e) => e.target.style.backgroundColor = '#9880f0'}
-        onMouseOut={(e) => e.target.style.backgroundColor = '#a993ff'}
+        onMouseOver={(e) => e.target.style.backgroundColor = '#9b5fff'}
+        onMouseOut={(e) => e.target.style.backgroundColor = '#ac75ff'}
       >
         Go Back Home
       </Link>

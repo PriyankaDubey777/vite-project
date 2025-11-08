@@ -82,8 +82,8 @@ function DynamicPage() {
             style={{ 
               display: 'inline-block',
               padding: '14px 32px',
-              backgroundColor: '#a993ff',
-              color: '#1a1624',
+              backgroundColor: '#ac75ff',
+              color: '#000000',
               textDecoration: 'none',
               borderRadius: '4px',
               marginTop: '20px',
@@ -145,7 +145,7 @@ function DynamicPage() {
                 />
               )}
               {bucket.title && (
-                <h3 style={{ fontSize: '1.5rem', marginBottom: '15px', color: '#a993ff' }}>
+                <h3 style={{ fontSize: '1.5rem', marginBottom: '15px', color: '#ac75ff' }}>
                   {bucket.title}
                 </h3>
               )}
@@ -161,9 +161,9 @@ function DynamicPage() {
                   style={{
                     display: 'inline-block',
                     padding: '10px 20px',
-                    backgroundColor: i === 0 ? '#a993ff' : 'transparent',
-                    color: i === 0 ? '#1a1624' : '#ffffff',
-                    border: `2px solid ${i === 0 ? '#a993ff' : '#ffffff'}`,
+                    backgroundColor: i === 0 ? '#ac75ff' : 'transparent',
+                    color: i === 0 ? '#000000' : '#ffffff',
+                    border: `2px solid ${i === 0 ? '#ac75ff' : '#ffffff'}`,
                     borderRadius: '4px',
                     textDecoration: 'none',
                     marginRight: '10px',

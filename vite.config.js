@@ -9,5 +9,8 @@ export default defineConfig({
     emptyOutDir: true,
   },
   base: './',
+  server: {
+    overlay: false
+  }
 })
 

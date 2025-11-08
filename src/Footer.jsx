@@ -26,7 +26,8 @@ function Footer() {
   useEffect(() => {
     fetch(`${apiUrl}${buildQueryString(queryParams)}`,{
         method: 'GET',
-        headers: headers
+        headers: headers,
+        cache: 'no-store'
     }).then(response => {
         console.log('RESPONSE:',response);
         return response.json();

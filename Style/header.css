@@ -231,14 +231,14 @@ nav > div:nth-child(3) ul li a:visited {
 
 /* First CTA Button - "Talk to Us" (Purple) */
 nav > div:nth-child(3) ul li:first-child a {
-    background-color: #a993ff;
-    color: #1a1624;
-    border: 2px solid #a993ff;
+    background-color: #ac75ff;
+    color: #000000;
+    border: 2px solid #ac75ff;
 }
 
 nav > div:nth-child(3) ul li:first-child a:hover {
-    background-color: #9880f0;
-    border-color: #9880f0;
+    background-color: #9b5fff;
+    border-color: #9b5fff;
 }
 
 /* Second CTA Button - "Start Free" (White/Outlined) */

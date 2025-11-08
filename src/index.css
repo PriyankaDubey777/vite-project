@@ -1,12 +1,31 @@
+html {
+    overflow-x: hidden;
+}
+
 body {
     display: block;
     margin: 0;
     padding: 0;
     background-color: #080707;
+    overflow-x: hidden;
 }
+
 #root {
     display: block;
     margin: 0;
     padding: 0;
     background-color: #080707;
+    overflow-x: hidden;
+}
+
+/* Hide browser extension canvas overlays */
+canvas.__web-inspector-hide-shortcut__,
+canvas[popover="manual"],
+.__web-inspector-hide-shortcut__ {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    height: 0 !important;
 }
