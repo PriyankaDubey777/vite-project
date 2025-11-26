@@ -22,7 +22,8 @@ function Login() {
       headers: {
         'api_key': import.meta.env.VITE_CONTENTSTACK_API_KEY,
         'access_token': import.meta.env.VITE_CONTENTSTACK_DELIVERY_TOKEN,
-      }
+      },
+      cache: 'no-store'
     })
       .then(response => response.json())
       .then(data => {
