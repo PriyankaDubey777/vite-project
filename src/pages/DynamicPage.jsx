@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useLocation } from 'react-router-dom';
+import { getPage } from '../lib/contentstack.js';
+import { onEntryChange } from '../lib/utils.js';
 
 function DynamicPage() {
   const { '*': pathname } = useParams();
@@ -10,42 +12,41 @@ function DynamicPage() {
 
   const currentPath = pathname || location.pathname;
 
-  useEffect(() => {
-    const fetchPageData = async () => {
-      setLoading(true);
-      setError(null);
-      
-      const apiUrl = 'https://cdn.contentstack.io/v3/content_types/page/entries';
-      
-      const queryParams = {
-        environment: import.meta.env.VITE_CONTENTSTACK_ENVIRONMENT,
-        'query': JSON.stringify({ "url": currentPath })
-      };
+  const updateData = async () => {
+    setLoading(true);
+    setError(null);
 
-      try {
-        const response = await fetch(
-          `${apiUrl}?${new URLSearchParams(queryParams).toString()}`,
-          {
-            method: 'GET',
-            headers: {
-              'api_key': import.meta.env.VITE_CONTENTSTACK_API_KEY,
-              'access_token': import.meta.env.VITE_CONTENTSTACK_DELIVERY_TOKEN,
-            }
-          }
-        );
-        
-        const result = await response.json();
-        console.log('Dynamic Page Data:', result);
-        setData(result);
-      } catch (err) {
-        console.error('Error fetching page:', err);
-        setError(err);
-      } finally {
-        setLoading(false);
+    try {
+      const entry = await getPage(currentPath);
+      console.log('Dynamic Page Data:', entry);
+      if (entry) {
+        setData({ entries: [entry] });
+      } else {
+        setData({ entries: [] });
+      }
+    } catch (err) {
+      console.error('Error fetching page:', err);
+      setError(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    updateData();
+    // Subscribe to Live Preview updates
+    const unsubscribe = onEntryChange(() => {
+      // Re-fetch data when entry changes
+      console.log('Live Preview: Entry changed, re-fetching page data');
+      updateData();
+    });
+    
+    // Cleanup: unsubscribe when component unmounts or path changes
+    return () => {
+      if (typeof unsubscribe === 'function') {
+        unsubscribe();
       }
     };
-
-    fetchPageData();
   }, [currentPath]);
 
   // Render helper functions for different component types

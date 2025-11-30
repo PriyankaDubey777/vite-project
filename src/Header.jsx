@@ -2,55 +2,50 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Search from './components/Search.jsx';
 import '../Style/header.css';
+import { getHeader } from './lib/contentstack.js';
+import { onEntryChange } from './lib/utils.js';
 
 function Header() {
      // Step 1: Set up state to store the data, loading, and error states
-  const [data, setData] = useState(null);
+  const [headerData, setHeaderData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
-  // Step 2: Fetch data from the API
-  const apiUrl = 'https://cdn.contentstack.io/v3/content_types/header/entries'; // Base URL for your API
-  
-  const queryParams = {
-    environment: import.meta.env.VITE_CONTENTSTACK_ENVIRONMENT,
-  };
-  const headers = {
-    'api_key': import.meta.env.VITE_CONTENTSTACK_API_KEY,
-    'access_token': import.meta.env.VITE_CONTENTSTACK_DELIVERY_TOKEN,
-  };
 
-  // Function to build query string from parameters
-  const buildQueryString = (params) => {
-    return '?' + new URLSearchParams(params).toString();
+  const updateData = async () => {
+    try {
+      const data = await getHeader();
+      console.log('Header Data:', data);
+      setHeaderData(data);
+      setLoading(false);
+    } catch (err) {
+      console.error('Error:', err);
+      setError(err);
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
-    fetch(`${apiUrl}${buildQueryString(queryParams)}`,{
-        method: 'GET',
-        headers: headers,
-        cache: 'no-store'
-    }).then(response => {
-        console.log('RESPONSE:',response);
-        return response.json();
-    }).then(data => {
-        console.log('DATA:',data);
-        setData(data);
-    })
-      .catch(error => {
-        console.error('Error:',error);
-        setError(error);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+    updateData();
+    // Subscribe to Live Preview updates
+    const unsubscribe = onEntryChange(() => {
+      // Re-fetch data when entry changes
+      console.log('Live Preview: Entry changed, re-fetching header data');
+      updateData();
+    });
+    
+    // Cleanup: unsubscribe when component unmounts
+    return () => {
+      if (typeof unsubscribe === 'function') {
+        unsubscribe();
+      }
+    };
   }, []);
+  
   // Step 3: Render the data
   if (loading) return <div>Loading...</div>;
   if (error) return <div>Error: {error.message}</div>;
-  if (!data || !data.entries || !data.entries[0]) return <div>No data</div>;
-  
-  const headerData = data.entries[0];
+  if (!headerData) return <div>No data</div>;
   
     return (
         <header>

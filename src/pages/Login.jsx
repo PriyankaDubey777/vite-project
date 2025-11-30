@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { getLogin } from '../lib/contentstack.js';
+import { onEntryChange } from '../lib/utils.js';
 
 function Login() {
   const [error, setError] = useState('');
@@ -10,33 +12,34 @@ function Login() {
   const [selectedRegion, setSelectedRegion] = useState(0);
   const navigate = useNavigate();
 
-  const apiUrl = 'https://cdn.contentstack.io/v3/content_types/log_in/entries';
-  
-  const queryParams = {
-    environment: import.meta.env.VITE_CONTENTSTACK_ENVIRONMENT,
+  const updateData = async () => {
+    try {
+      const entry = await getLogin();
+      console.log('Login Page Data:', entry);
+      setPageData({ entries: [entry] });
+      setLoading(false);
+    } catch (err) {
+      console.error('Error fetching login page:', err);
+      setFetchError(err);
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
-    fetch(`${apiUrl}?${new URLSearchParams(queryParams).toString()}`, {
-      method: 'GET',
-      headers: {
-        'api_key': import.meta.env.VITE_CONTENTSTACK_API_KEY,
-        'access_token': import.meta.env.VITE_CONTENTSTACK_DELIVERY_TOKEN,
-      },
-      cache: 'no-store'
-    })
-      .then(response => response.json())
-      .then(data => {
-        console.log('Login Page Data:', data);
-        setPageData(data);
-      })
-      .catch(error => {
-        console.error('Error fetching login page:', error);
-        setFetchError(error);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+    updateData();
+    // Subscribe to Live Preview updates
+    const unsubscribe = onEntryChange(() => {
+      // Re-fetch data when entry changes
+      console.log('Live Preview: Entry changed, re-fetching login page data');
+      updateData();
+    });
+    
+    // Cleanup: unsubscribe when component unmounts
+    return () => {
+      if (typeof unsubscribe === 'function') {
+        unsubscribe();
+      }
+    };
   }, []);
 
   const handleRegionChange = (e) => {

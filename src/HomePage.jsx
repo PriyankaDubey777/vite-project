@@ -1,41 +1,44 @@
 import React, { useState, useEffect } from 'react';
 import HeroSlider from './components/HeroSlider.jsx';
 import '../Style/section-buckets.css';
+import { getPageByUid } from './lib/contentstack.js';
+import { onEntryChange } from './lib/utils.js';
 
 function Home() {
   // Step 1: Set up state to store the data, loading, and error states
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  // Step 2: Fetch data from the API
-  const apiUrl = 'https://cdn.contentstack.io/v3/content_types/page/entries/blt7d75c2b650a94cb2'; // Base URL for your API
-  
-  const queryParams = {
-    environment: import.meta.env.VITE_CONTENTSTACK_ENVIRONMENT
+
+  const updateData = async () => {
+    try {
+      // Fetch page entry by UID using Contentstack SDK
+      const entry = await getPageByUid('blt7d75c2b650a94cb2');
+      console.log('Home Data:', entry);
+      setData({ entry });
+      setLoading(false);
+    } catch (err) {
+      console.error('Error:', err);
+      setError(err);
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
-    fetch(`${apiUrl}?${new URLSearchParams(queryParams).toString()}`,{
-        method: 'GET',
-        headers: {
-            'api_key': import.meta.env.VITE_CONTENTSTACK_API_KEY,
-            'access_token': import.meta.env.VITE_CONTENTSTACK_DELIVERY_TOKEN,
-        },
-        cache: 'no-store'
-    }).then(response => {
-        console.log('RESPONSE:',response);
-        return response.json();
-    }).then(data => {
-        console.log('Home Data:',data);
-        setData(data);
-    })
-      .catch(error => {
-        console.error('Error:',error);
-        setError(error);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+    updateData();
+    // Subscribe to Live Preview updates
+    const unsubscribe = onEntryChange(() => {
+      // Re-fetch data when entry changes
+      console.log('Live Preview: Entry changed, re-fetching home page data');
+      updateData();
+    });
+    
+    // Cleanup: unsubscribe when component unmounts
+    return () => {
+      if (typeof unsubscribe === 'function') {
+        unsubscribe();
+      }
+    };
   }, []);
 
   // Render helper functions for different component types
